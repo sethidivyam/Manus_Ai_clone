@@ -176,7 +176,7 @@ class MoreScreen extends ConsumerWidget {
   static void _showAppearanceSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+      backgroundColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -1121,70 +1121,75 @@ class _AppearanceSheet extends ConsumerWidget {
     final cs = Theme.of(context).colorScheme;
     final themeMode = ref.watch(themeModeProvider);
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _SheetHandle(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Appearance',
-              style: TextStyle(
-                  color: cs.onSurface,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600),
+    return Material(
+      color: cs.surfaceContainerHigh,
+      borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _SheetHandle(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Appearance',
+                style: TextStyle(
+                    color: cs.onSurface,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600),
+              ),
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Choose how Manus looks on your device.',
-              style: TextStyle(color: cs.secondary, fontSize: 13),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Choose how Manus looks on your device.',
+                style: TextStyle(color: cs.secondary, fontSize: 13),
+              ),
             ),
           ),
-        ),
-        _ThemeOption(
-          label: 'System',
-          description: 'Follows your device setting',
-          icon: Icons.phone_android_rounded,
-          isSelected: themeMode == ThemeMode.system,
-          onTap: () => ref
-              .read(themeModeProvider.notifier)
-              .setThemeMode(ThemeMode.system),
-        ),
-        Container(
-            height: 0.5,
-            color: cs.outline,
-            margin: const EdgeInsets.symmetric(horizontal: 20)),
-        _ThemeOption(
-          label: 'Light',
-          description: 'Always use light appearance',
-          icon: Icons.light_mode_outlined,
-          isSelected: themeMode == ThemeMode.light,
-          onTap: () => ref
-              .read(themeModeProvider.notifier)
-              .setThemeMode(ThemeMode.light),
-        ),
-        Container(
-            height: 0.5,
-            color: cs.outline,
-            margin: const EdgeInsets.symmetric(horizontal: 20)),
-        _ThemeOption(
-          label: 'Dark',
-          description: 'Always use dark appearance',
-          icon: Icons.dark_mode_outlined,
-          isSelected: themeMode == ThemeMode.dark,
-          onTap: () => ref
-              .read(themeModeProvider.notifier)
-              .setThemeMode(ThemeMode.dark),
-        ),
-        const SizedBox(height: 28),
-      ],
+          _ThemeOption(
+            label: 'System',
+            description: 'Follows your device setting',
+            icon: Icons.phone_android_rounded,
+            isSelected: themeMode == ThemeMode.system,
+            onTap: () => ref
+                .read(themeModeProvider.notifier)
+                .setThemeMode(ThemeMode.system),
+          ),
+          Container(
+              height: 0.5,
+              color: cs.outline,
+              margin: const EdgeInsets.symmetric(horizontal: 20)),
+          _ThemeOption(
+            label: 'Light',
+            description: 'Always use light appearance',
+            icon: Icons.light_mode_outlined,
+            isSelected: themeMode == ThemeMode.light,
+            onTap: () => ref
+                .read(themeModeProvider.notifier)
+                .setThemeMode(ThemeMode.light),
+          ),
+          Container(
+              height: 0.5,
+              color: cs.outline,
+              margin: const EdgeInsets.symmetric(horizontal: 20)),
+          _ThemeOption(
+            label: 'Dark',
+            description: 'Always use dark appearance',
+            icon: Icons.dark_mode_outlined,
+            isSelected: themeMode == ThemeMode.dark,
+            onTap: () => ref
+                .read(themeModeProvider.notifier)
+                .setThemeMode(ThemeMode.dark),
+          ),
+          const SizedBox(height: 28),
+        ],
+      ),
     );
   }
 }
@@ -1220,8 +1225,8 @@ class _ThemeOption extends StatelessWidget {
               height: 40,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? cs.surfaceContainerHighest
-                    : cs.surfaceContainerHigh,
+                    ? cs.onSurface.withValues(alpha: 0.1)
+                    : cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
