@@ -195,7 +195,7 @@ class _MessageBubbleState extends State<MessageBubble> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -220,23 +220,23 @@ class _MessageBubbleState extends State<MessageBubble> {
 class _StoppedBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFF2A2A2A),
+        color: cs.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: const Color(0xFF3A3A3A)),
+        border: Border.all(color: cs.outline),
       ),
-      child: const Row(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.stop_circle_outlined,
-              size: 13, color: Color(0xFF888888)),
-          SizedBox(width: 5),
+          Icon(Icons.stop_circle_outlined, size: 13, color: cs.secondary),
+          const SizedBox(width: 5),
           Text(
             'Stopped',
             style: TextStyle(
-              color: Color(0xFF888888),
+              color: cs.secondary,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
@@ -257,6 +257,7 @@ class _EditMessageSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -265,18 +266,18 @@ class _EditMessageSheet extends StatelessWidget {
           height: 4,
           margin: const EdgeInsets.only(top: 12, bottom: 12),
           decoration: BoxDecoration(
-            color: const Color(0xFF3A3A3A),
+            color: cs.outline,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, 12),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               'Edit message',
               style: TextStyle(
-                  color: Colors.white,
+                  color: cs.onSurface,
                   fontSize: 17,
                   fontWeight: FontWeight.w600),
             ),
@@ -286,15 +287,15 @@ class _EditMessageSheet extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 16),
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
           decoration: BoxDecoration(
-            color: const Color(0xFF252525),
+            color: cs.surfaceContainerHighest,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFF3A3A3A)),
+            border: Border.all(color: cs.outline),
           ),
           child: TextField(
             controller: controller,
             autofocus: true,
             maxLines: null,
-            style: const TextStyle(color: Colors.white, fontSize: 15, height: 1.5),
+            style: TextStyle(color: cs.onSurface, fontSize: 15, height: 1.5),
             decoration: const InputDecoration(
               border: InputBorder.none,
               isDense: true,
@@ -313,12 +314,12 @@ class _EditMessageSheet extends StatelessWidget {
                   child: Container(
                     height: 48,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF2A2A2A),
+                      color: cs.surfaceContainerHigh,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
-                    child: const Text('Cancel',
-                        style: TextStyle(color: Colors.white, fontSize: 15)),
+                    child: Text('Cancel',
+                        style: TextStyle(color: cs.onSurface, fontSize: 15)),
                   ),
                 ),
               ),
@@ -332,13 +333,13 @@ class _EditMessageSheet extends StatelessWidget {
                   child: Container(
                     height: 48,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: cs.onSurface,
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
-                    child: const Text('Send',
+                    child: Text('Send',
                         style: TextStyle(
-                            color: Colors.black,
+                            color: cs.surface,
                             fontSize: 15,
                             fontWeight: FontWeight.w600)),
                   ),

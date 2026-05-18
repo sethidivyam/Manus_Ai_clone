@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/utils/haptic_service.dart';
+import '../../../theme/theme_extensions.dart';
 
 class ManusComposer extends StatefulWidget {
   const ManusComposer({
@@ -519,7 +520,7 @@ class _ConnectorTileState extends State<_ConnectorTile> {
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(
                 color: _connected
-                    ? const Color(0xFF1A3A5C)
+                    ? context.chatTheme.accentColor.withValues(alpha: 0.15)
                     : cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -527,7 +528,7 @@ class _ConnectorTileState extends State<_ConnectorTile> {
                 _connected ? 'Connected' : 'Connect',
                 style: TextStyle(
                   color: _connected
-                      ? const Color(0xFF5AA0E8)
+                      ? context.chatTheme.accentColor
                       : cs.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
@@ -594,12 +595,12 @@ class _ModeOption extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF1A3A5C),
+                            color: context.chatTheme.accentColor.withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(6),
                           ),
-                          child: const Text('Pro',
+                          child: Text('Pro',
                               style: TextStyle(
-                                  color: Color(0xFF5AA0E8),
+                                  color: context.chatTheme.accentColor,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600)),
                         ),

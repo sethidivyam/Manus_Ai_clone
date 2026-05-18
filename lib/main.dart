@@ -46,24 +46,13 @@ class ManusApp extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final router = ref.watch(appRouterProvider);
 
-    return AnimatedTheme(
-      data: themeMode == ThemeMode.dark
-          ? AppTheme.darkTheme
-          : themeMode == ThemeMode.light
-              ? AppTheme.lightTheme
-              : MediaQuery.platformBrightnessOf(context) == Brightness.dark
-                  ? AppTheme.darkTheme
-                  : AppTheme.lightTheme,
-      duration: const Duration(milliseconds: 200),
-      curve: Curves.easeInOut,
-      child: MaterialApp.router(
-        title: 'Manus',
-        debugShowCheckedModeBanner: false,
-        themeMode: themeMode,
-        theme: AppTheme.lightTheme,
-        darkTheme: AppTheme.darkTheme,
-        routerConfig: router,
-      ),
+    return MaterialApp.router(
+      title: 'Manus',
+      debugShowCheckedModeBanner: false,
+      themeMode: themeMode,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      routerConfig: router,
     );
   }
 }

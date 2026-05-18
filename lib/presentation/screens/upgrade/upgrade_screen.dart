@@ -15,32 +15,33 @@ class UpgradeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Scaffold(
-      backgroundColor: const Color(0xFF0C0C0C),
+      backgroundColor: cs.surface,
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(context),
+            _buildAppBar(context, cs),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
                   children: [
                     const SizedBox(height: 32),
-                    _buildHero(),
+                    _buildHero(cs),
                     const SizedBox(height: 32),
-                    _buildFeatureCard(),
+                    _buildFeatureCard(cs),
                     const SizedBox(height: 24),
-                    _buildPricingCard(),
+                    _buildPricingCard(cs),
                     const SizedBox(height: 28),
-                    _buildCta(context),
+                    _buildCta(context, cs),
                     const SizedBox(height: 14),
                     TextButton(
                       onPressed: () {},
-                      child: const Text(
+                      child: Text(
                         'Already subscribed? Restore',
                         style: TextStyle(
-                          color: Color(0xFF666666),
+                          color: cs.secondary,
                           fontSize: 13,
                         ),
                       ),
@@ -56,37 +57,36 @@ class UpgradeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
+  Widget _buildAppBar(BuildContext context, ColorScheme cs) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
           GestureDetector(
             onTap: () => context.pop(),
-            child: const Padding(
-              padding: EdgeInsets.all(4),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
               child: Icon(Icons.arrow_back_ios_rounded,
-                  color: Colors.white, size: 18),
+                  color: cs.onSurface, size: 18),
             ),
           ),
           const Spacer(),
           Container(
-            padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFF3A3A3A)),
+              border: Border.all(color: cs.outline),
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const Row(
+            child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text('✦',
-                    style: TextStyle(color: Colors.white, fontSize: 12)),
-                SizedBox(width: 5),
+                    style: TextStyle(color: cs.onSurface, fontSize: 12)),
+                const SizedBox(width: 5),
                 Text(
                   'Pro',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
                   ),
@@ -99,7 +99,7 @@ class UpgradeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHero() {
+  Widget _buildHero(ColorScheme cs) {
     return Column(
       children: [
         Container(
@@ -120,20 +120,20 @@ class UpgradeScreen extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        const Text(
+        Text(
           'Upgrade to Manus Pro',
           style: TextStyle(
-            color: Colors.white,
+            color: cs.onSurface,
             fontSize: 24,
             fontWeight: FontWeight.w700,
           ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Unlock the full potential of your AI agent\nand get more done, faster.',
           style: TextStyle(
-            color: Color(0xFF888888),
+            color: cs.secondary,
             fontSize: 14,
             height: 1.5,
           ),
@@ -143,12 +143,12 @@ class UpgradeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFeatureCard() {
+  Widget _buildFeatureCard(ColorScheme cs) {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1C1C),
+        color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: cs.outline),
       ),
       child: Column(
         children: _features.asMap().entries.map((e) {
@@ -159,7 +159,7 @@ class UpgradeScreen extends StatelessWidget {
               if (i != 0)
                 Container(
                   height: 0.5,
-                  color: const Color(0xFF2A2A2A),
+                  color: cs.outline,
                   margin: const EdgeInsets.only(left: 56),
                 ),
               Padding(
@@ -171,11 +171,10 @@ class UpgradeScreen extends StatelessWidget {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2A2A2A),
+                        color: cs.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Icon(f.$1,
-                          color: Colors.white, size: 18),
+                      child: Icon(f.$1, color: cs.onSurface, size: 18),
                     ),
                     const SizedBox(width: 14),
                     Expanded(
@@ -184,24 +183,24 @@ class UpgradeScreen extends StatelessWidget {
                         children: [
                           Text(
                             f.$2,
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: cs.onSurface,
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
                           Text(
                             f.$3,
-                            style: const TextStyle(
-                              color: Color(0xFF888888),
+                            style: TextStyle(
+                              color: cs.secondary,
                               fontSize: 12,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const Icon(Icons.check_circle_rounded,
-                        color: Color(0xFF4A9EFF), size: 20),
+                    Icon(Icons.check_circle_rounded,
+                        color: cs.primary, size: 20),
                   ],
                 ),
               ),
@@ -212,39 +211,35 @@ class UpgradeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildPricingCard() {
+  Widget _buildPricingCard(ColorScheme cs) {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF1A1A2E), Color(0xFF16213E)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFF2A2A4A)),
+        border: Border.all(color: cs.outline),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text(
                 'Pro Plan',
                 style: TextStyle(
-                  color: Color(0xFF888888),
+                  color: cs.secondary,
                   fontSize: 13,
                 ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     '\$',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: cs.onSurface,
                       fontSize: 20,
                       fontWeight: FontWeight.w600,
                     ),
@@ -252,18 +247,18 @@ class UpgradeScreen extends StatelessWidget {
                   Text(
                     '19',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: cs.onSurface,
                       fontSize: 42,
                       fontWeight: FontWeight.w700,
                       height: 1,
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsets.only(bottom: 6),
+                    padding: const EdgeInsets.only(bottom: 6),
                     child: Text(
                       '/ mo',
                       style: TextStyle(
-                        color: Color(0xFF888888),
+                        color: cs.secondary,
                         fontSize: 16,
                       ),
                     ),
@@ -273,10 +268,10 @@ class UpgradeScreen extends StatelessWidget {
             ],
           ),
           const Spacer(),
-          const Text(
+          Text(
             'Billed monthly.\nCancel anytime.',
             style: TextStyle(
-              color: Color(0xFF666666),
+              color: cs.secondary,
               fontSize: 12,
               height: 1.5,
             ),
@@ -287,7 +282,7 @@ class UpgradeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCta(BuildContext context) {
+  Widget _buildCta(BuildContext context, ColorScheme cs) {
     return GestureDetector(
       onTap: () {},
       child: Container(

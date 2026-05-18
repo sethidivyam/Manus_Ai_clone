@@ -6,7 +6,7 @@ import 'app_typography.dart';
 import 'theme_extensions.dart';
 
 abstract class AppTheme {
-  static ThemeData get lightTheme => ThemeData(
+  static final ThemeData lightTheme = ThemeData(
         useMaterial3: true,
         brightness: Brightness.light,
         colorScheme: const ColorScheme.light(
@@ -59,7 +59,7 @@ abstract class AppTheme {
         ],
       );
 
-  static ThemeData get darkTheme => ThemeData(
+  static final ThemeData darkTheme = ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
         colorScheme: const ColorScheme.dark(
