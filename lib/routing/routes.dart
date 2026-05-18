@@ -16,4 +16,10 @@ abstract class AppRoutes {
 
   static const upgradePath = 'upgrade';
   static const upgradeName = 'upgrade';
+
+  static const apikeyPath = 'apikey';
+  static const apikeyName = 'apikey';
+
+  static const accountPath = 'account';
+  static const accountName = 'account';
 }

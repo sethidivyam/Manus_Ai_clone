@@ -5,15 +5,23 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../routing/routes.dart';
-import '../../providers/settings_provider.dart';
+import '../../providers/theme_provider.dart';
 
 class MoreScreen extends ConsumerWidget {
   const MoreScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final cs = Theme.of(context).colorScheme;
+    final themeMode = ref.watch(themeModeProvider);
+    final themeName = switch (themeMode) {
+      ThemeMode.system => 'System',
+      ThemeMode.light => 'Light',
+      ThemeMode.dark => 'Dark',
+    };
+
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0D0D),
+      backgroundColor: cs.surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -32,18 +40,17 @@ class MoreScreen extends ConsumerWidget {
                             end: const Offset(1.0, 1.0),
                             curve: Curves.easeOut),
                     const SizedBox(height: 14),
-                    const Text(
+                    Text(
                       'Divyam Sethi',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: cs.onSurface,
                           fontSize: 20,
                           fontWeight: FontWeight.w700),
                     ).animate(delay: 50.ms).fadeIn(duration: 300.ms),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'divyamsethi18@gmail.com',
-                      style:
-                          TextStyle(color: Color(0xFF888888), fontSize: 13),
+                      style: TextStyle(color: cs.secondary, fontSize: 13),
                     ).animate(delay: 80.ms).fadeIn(duration: 300.ms),
                     const SizedBox(height: 24),
                     _PlanCard(
@@ -61,10 +68,22 @@ class MoreScreen extends ConsumerWidget {
                         icon: Icons.person_outline_rounded,
                         label: 'Account',
                         onTap: () =>
-                            _showAccountSheet(context, ref),
+                            context.pushNamed(AppRoutes.accountName),
                       ),
                     ])
                         .animate(delay: 140.ms)
+                        .fadeIn(duration: 300.ms)
+                        .slideY(begin: 0.06, end: 0),
+                    const SizedBox(height: 12),
+                    _MenuCard(items: [
+                      _MenuItem(
+                        icon: Icons.palette_outlined,
+                        label: 'Appearance',
+                        trailingLabel: themeName,
+                        onTap: () => _showAppearanceSheet(context),
+                      ),
+                    ])
+                        .animate(delay: 160.ms)
                         .fadeIn(duration: 300.ms)
                         .slideY(begin: 0.06, end: 0),
                     const SizedBox(height: 12),
@@ -138,10 +157,10 @@ class MoreScreen extends ConsumerWidget {
                         .fadeIn(duration: 300.ms)
                         .slideY(begin: 0.06, end: 0),
                     const SizedBox(height: 32),
-                    const Text(
+                    Text(
                       'Manus v1.6.0',
                       style: TextStyle(
-                          color: Color(0xFF444444), fontSize: 12),
+                          color: cs.secondary, fontSize: 12),
                     ).animate(delay: 260.ms).fadeIn(duration: 300.ms),
                     const SizedBox(height: 32),
                   ],
@@ -154,38 +173,37 @@ class MoreScreen extends ConsumerWidget {
     );
   }
 
-  static void _showAccountSheet(BuildContext context, WidgetRef ref) {
+  static void _showAppearanceSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => _AccountSheet(
-        onSignOut: () async {
-          Navigator.pop(context);
-          await ref.read(onboardingProvider.notifier).signOut();
-          if (context.mounted) context.goNamed(AppRoutes.welcomeName);
-        },
-      ),
+      builder: (_) => const _AppearanceSheet(),
     );
   }
 
   static void _showDataControlsSheet(BuildContext context, WidgetRef ref) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => _DataControlsSheet(),
+      builder: (_) => _DataControlsSheet(
+        onApiKeyTap: () {
+          Navigator.pop(context);
+          context.pushNamed(AppRoutes.apikeyName);
+        },
+      ),
     );
   }
 
   static void _showKnowledgeSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -196,7 +214,7 @@ class MoreScreen extends ConsumerWidget {
   static void _showConnectorsSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -207,7 +225,7 @@ class MoreScreen extends ConsumerWidget {
   static void _showHelpSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -218,7 +236,7 @@ class MoreScreen extends ConsumerWidget {
   static void _showAboutSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -230,7 +248,7 @@ class MoreScreen extends ConsumerWidget {
       BuildContext context, String title, String message) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -241,7 +259,7 @@ class MoreScreen extends ConsumerWidget {
   static void _showComingSoonSheet(BuildContext context, String feature) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -255,6 +273,7 @@ class MoreScreen extends ConsumerWidget {
 class _AppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Stack(
@@ -264,10 +283,10 @@ class _AppBar extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: GestureDetector(
               onTap: () => context.pop(),
-              child: const Padding(
-                padding: EdgeInsets.all(4),
+              child: Padding(
+                padding: const EdgeInsets.all(4),
                 child: Icon(Icons.arrow_back_ios_rounded,
-                    color: Colors.white, size: 18),
+                    color: cs.onSurface, size: 18),
               ),
             ),
           ),
@@ -276,7 +295,7 @@ class _AppBar extends StatelessWidget {
             style: GoogleFonts.playfairDisplay(
               fontSize: 24,
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: cs.onSurface,
               letterSpacing: 0.5,
             ),
           ),
@@ -284,10 +303,10 @@ class _AppBar extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: Stack(
               children: [
-                const Padding(
-                  padding: EdgeInsets.all(6),
+                Padding(
+                  padding: const EdgeInsets.all(6),
                   child: Icon(Icons.notifications_outlined,
-                      color: Colors.white, size: 24),
+                      color: cs.onSurface, size: 24),
                 ),
                 Positioned(
                   top: 6,
@@ -341,11 +360,12 @@ class _PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1C1C),
+        color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: cs.outline),
       ),
       child: Column(
         children: [
@@ -353,10 +373,10 @@ class _PlanCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Row(
               children: [
-                const Text(
+                Text(
                   'Free',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: cs.onSurface,
                       fontSize: 16,
                       fontWeight: FontWeight.w700),
                 ),
@@ -367,13 +387,13 @@ class _PlanCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 18, vertical: 8),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: cs.onSurface,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Text(
+                    child: Text(
                       'Upgrade',
                       style: TextStyle(
-                          color: Colors.black,
+                          color: cs.surface,
                           fontSize: 14,
                           fontWeight: FontWeight.w600),
                     ),
@@ -382,7 +402,7 @@ class _PlanCard extends StatelessWidget {
               ],
             ),
           ),
-          Container(height: 0.5, color: const Color(0xFF2A2A2A)),
+          Container(height: 0.5, color: cs.outline),
           GestureDetector(
             onTap: onCredits,
             behavior: HitTestBehavior.opaque,
@@ -390,20 +410,18 @@ class _PlanCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(
                   horizontal: 16, vertical: 14),
               child: Row(
-                children: const [
+                children: [
                   Text('✦',
-                      style:
-                          TextStyle(color: Colors.white, fontSize: 16)),
-                  SizedBox(width: 10),
+                      style: TextStyle(color: cs.onSurface, fontSize: 16)),
+                  const SizedBox(width: 10),
                   Text('Credits',
-                      style: TextStyle(color: Colors.white, fontSize: 15)),
-                  Spacer(),
+                      style: TextStyle(color: cs.onSurface, fontSize: 15)),
+                  const Spacer(),
                   Text('300',
-                      style: TextStyle(
-                          color: Color(0xFF888888), fontSize: 15)),
-                  SizedBox(width: 6),
+                      style: TextStyle(color: cs.secondary, fontSize: 15)),
+                  const SizedBox(width: 6),
                   Icon(Icons.chevron_right_rounded,
-                      color: Color(0xFF888888), size: 20),
+                      color: cs.secondary, size: 20),
                 ],
               ),
             ),
@@ -418,10 +436,11 @@ class _PlanCard extends StatelessWidget {
 
 class _MenuItem {
   const _MenuItem(
-      {required this.icon, required this.label, this.onTap});
+      {required this.icon, required this.label, this.onTap, this.trailingLabel});
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
+  final String? trailingLabel;
 }
 
 class _MenuCard extends StatelessWidget {
@@ -430,11 +449,12 @@ class _MenuCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1C1C),
+        color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF2A2A2A)),
+        border: Border.all(color: cs.outline),
       ),
       child: Column(
         children: items.asMap().entries.map((entry) {
@@ -445,7 +465,7 @@ class _MenuCard extends StatelessWidget {
               if (i != 0)
                 Container(
                   height: 0.5,
-                  color: const Color(0xFF2A2A2A),
+                  color: cs.outline,
                   margin: const EdgeInsets.only(left: 52),
                 ),
               GestureDetector(
@@ -456,14 +476,20 @@ class _MenuCard extends StatelessWidget {
                       horizontal: 16, vertical: 14),
                   child: Row(
                     children: [
-                      Icon(item.icon, color: Colors.white, size: 20),
+                      Icon(item.icon, color: cs.onSurface, size: 20),
                       const SizedBox(width: 14),
                       Text(item.label,
-                          style: const TextStyle(
-                              color: Colors.white, fontSize: 15)),
+                          style: TextStyle(
+                              color: cs.onSurface, fontSize: 15)),
                       const Spacer(),
-                      const Icon(Icons.chevron_right_rounded,
-                          color: Color(0xFF666666), size: 20),
+                      if (item.trailingLabel != null) ...[
+                        Text(item.trailingLabel!,
+                            style: TextStyle(
+                                color: cs.secondary, fontSize: 14)),
+                        const SizedBox(width: 6),
+                      ],
+                      Icon(Icons.chevron_right_rounded,
+                          color: cs.secondary, size: 20),
                     ],
                   ),
                 ),
@@ -476,197 +502,155 @@ class _MenuCard extends StatelessWidget {
   }
 }
 
-// ── Bottom sheet: Account ─────────────────────────────────────────────────────
-
-class _AccountSheet extends StatelessWidget {
-  const _AccountSheet({required this.onSignOut});
-  final VoidCallback onSignOut;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 20),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text('Account',
-                style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600)),
-          ),
-        ),
-        // Avatar + info row
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
-            children: [
-              Container(
-                width: 54,
-                height: 54,
-                decoration: const BoxDecoration(
-                    color: Color(0xFF7B2FBE), shape: BoxShape.circle),
-                alignment: Alignment.center,
-                child: const Text('D',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w600)),
-              ),
-              const SizedBox(width: 14),
-              const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Divyam Sethi',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600)),
-                  SizedBox(height: 2),
-                  Text('divyamsethi18@gmail.com',
-                      style: TextStyle(
-                          color: Color(0xFF888888), fontSize: 13)),
-                ],
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
-        Container(
-            height: 0.5,
-            color: const Color(0xFF2A2A2A),
-            margin: const EdgeInsets.symmetric(horizontal: 20)),
-        InkWell(
-          onTap: () => Navigator.pop(context),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              children: [
-                Icon(Icons.edit_outlined, color: Colors.white, size: 20),
-                SizedBox(width: 14),
-                Text('Edit Profile',
-                    style: TextStyle(color: Colors.white, fontSize: 15)),
-                Spacer(),
-                Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF666666), size: 20),
-              ],
-            ),
-          ),
-        ),
-        Container(
-            height: 0.5,
-            color: const Color(0xFF2A2A2A),
-            margin: const EdgeInsets.symmetric(horizontal: 20)),
-        InkWell(
-          onTap: onSignOut,
-          splashColor: Colors.red.withValues(alpha: 0.05),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              children: [
-                Icon(Icons.logout_rounded, color: Colors.red, size: 20),
-                SizedBox(width: 14),
-                Text('Sign Out',
-                    style: TextStyle(color: Colors.red, fontSize: 15)),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
-      ],
-    );
-  }
-}
-
 // ── Bottom sheet: Data controls ───────────────────────────────────────────────
 
-class _DataControlsSheet extends StatelessWidget {
+class _DataControlsSheet extends StatefulWidget {
+  const _DataControlsSheet({this.onApiKeyTap});
+  final VoidCallback? onApiKeyTap;
+
+  @override
+  State<_DataControlsSheet> createState() => _DataControlsSheetState();
+}
+
+class _DataControlsSheetState extends State<_DataControlsSheet> {
+  bool _improveToggle = true;
+
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 4),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text('Data Controls',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontSize: 17,
                     fontWeight: FontWeight.w600)),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, 20),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text('Manage your data stored on this device.',
-                style: TextStyle(color: Color(0xFF888888), fontSize: 13)),
+        InkWell(
+          onTap: widget.onApiKeyTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            child: Row(
+              children: [
+                Icon(Icons.key_outlined, color: cs.onSurface, size: 20),
+                const SizedBox(width: 14),
+                Text('API Key Settings',
+                    style: TextStyle(color: cs.onSurface, fontSize: 15)),
+                const Spacer(),
+                Icon(Icons.chevron_right_rounded,
+                    color: cs.secondary, size: 20),
+              ],
+            ),
           ),
         ),
+        Container(
+            height: 0.5,
+            color: cs.outline,
+            margin: const EdgeInsets.symmetric(horizontal: 20)),
+        Padding(
+          padding:
+              const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+          child: Row(
+            children: [
+              Icon(Icons.auto_awesome_outlined,
+                  color: cs.onSurface, size: 20),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Improve Manus',
+                        style: TextStyle(
+                            color: cs.onSurface, fontSize: 15)),
+                    const SizedBox(height: 2),
+                    Text('Help improve AI using your conversations',
+                        style: TextStyle(
+                            color: cs.secondary, fontSize: 12)),
+                  ],
+                ),
+              ),
+              Switch(
+                value: _improveToggle,
+                onChanged: (v) => setState(() => _improveToggle = v),
+                activeThumbColor: cs.surface,
+                activeTrackColor: cs.onSurface,
+                inactiveThumbColor: cs.secondary,
+                inactiveTrackColor: cs.surfaceContainerHighest,
+              ),
+            ],
+          ),
+        ),
+        Container(
+            height: 0.5,
+            color: cs.outline,
+            margin: const EdgeInsets.symmetric(horizontal: 20)),
+        InkWell(
+          onTap: () {},
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+            child: Row(
+              children: [
+                Icon(Icons.download_outlined,
+                    color: cs.onSurface, size: 20),
+                const SizedBox(width: 14),
+                Text('Export Conversations',
+                    style: TextStyle(color: cs.onSurface, fontSize: 15)),
+                const Spacer(),
+                Icon(Icons.chevron_right_rounded,
+                    color: cs.secondary, size: 20),
+              ],
+            ),
+          ),
+        ),
+        Container(
+            height: 0.5,
+            color: cs.outline,
+            margin: const EdgeInsets.symmetric(horizontal: 20)),
         InkWell(
           onTap: () => _confirmClear(context),
           child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
             child: Row(
               children: [
                 Icon(Icons.delete_outline_rounded,
                     color: Colors.red, size: 20),
                 SizedBox(width: 14),
-                Text('Clear All Conversations',
+                Text('Clear Conversation History',
                     style: TextStyle(color: Colors.red, fontSize: 15)),
               ],
             ),
           ),
         ),
-        Container(
-            height: 0.5,
-            color: const Color(0xFF2A2A2A),
-            margin: const EdgeInsets.symmetric(horizontal: 20)),
-        InkWell(
-          onTap: () => Navigator.pop(context),
-          child: const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-            child: Row(
-              children: [
-                Icon(Icons.key_outlined, color: Colors.white, size: 20),
-                SizedBox(width: 14),
-                Text('API Key Settings',
-                    style: TextStyle(color: Colors.white, fontSize: 15)),
-                Spacer(),
-                Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF666666), size: 20),
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
       ],
     );
   }
 
   void _confirmClear(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: const Color(0xFF1C1C1C),
+        backgroundColor: cs.surfaceContainerHigh,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16)),
-        title: const Text('Clear All Conversations?',
-            style: TextStyle(color: Colors.white, fontSize: 17)),
-        content: const Text(
-            'This will permanently delete all your conversations. This action cannot be undone.',
-            style: TextStyle(color: Color(0xFF888888), fontSize: 14)),
+        title: Text('Clear History?',
+            style: TextStyle(color: cs.onSurface, fontSize: 17)),
+        content: Text(
+            'This will permanently delete all your conversations. This cannot be undone.',
+            style: TextStyle(color: cs.secondary, fontSize: 14)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel',
-                style: TextStyle(color: Color(0xFF888888))),
+            child: Text('Cancel',
+                style: TextStyle(color: cs.secondary)),
           ),
           TextButton(
             onPressed: () {
@@ -687,28 +671,29 @@ class _DataControlsSheet extends StatelessWidget {
 class _KnowledgeSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 4),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text('Knowledge',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontSize: 17,
                     fontWeight: FontWeight.w600)),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, 32),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
                 'Upload documents, notes, or files to give Manus persistent context.',
-                style: TextStyle(color: Color(0xFF888888), fontSize: 13)),
+                style: TextStyle(color: cs.secondary, fontSize: 13)),
           ),
         ),
         Padding(
@@ -716,22 +701,20 @@ class _KnowledgeSheet extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
-              color: const Color(0xFF252525),
+              color: cs.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                  color: const Color(0xFF3A3A3A), style: BorderStyle.solid),
+              border: Border.all(color: cs.outline),
             ),
-            child: const Column(
+            child: Column(
               children: [
                 Icon(Icons.upload_file_outlined,
-                    color: Color(0xFF666666), size: 36),
-                SizedBox(height: 10),
+                    color: cs.secondary, size: 36),
+                const SizedBox(height: 10),
                 Text('No knowledge files yet',
-                    style: TextStyle(color: Colors.white, fontSize: 14)),
-                SizedBox(height: 4),
+                    style: TextStyle(color: cs.onSurface, fontSize: 14)),
+                const SizedBox(height: 4),
                 Text('Tap to add a file',
-                    style:
-                        TextStyle(color: Color(0xFF666666), fontSize: 12)),
+                    style: TextStyle(color: cs.secondary, fontSize: 12)),
               ],
             ),
           ),
@@ -755,28 +738,29 @@ class _ConnectorsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 4),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text('Connectors',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontSize: 17,
                     fontWeight: FontWeight.w600)),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
                 'Connect Manus to your tools and services.',
-                style: TextStyle(color: Color(0xFF888888), fontSize: 13)),
+                style: TextStyle(color: cs.secondary, fontSize: 13)),
           ),
         ),
         ..._connectors.map((c) => _ConnectorRow(
@@ -808,6 +792,7 @@ class _ConnectorRowState extends State<_ConnectorRow> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       child: Row(
@@ -816,10 +801,10 @@ class _ConnectorRowState extends State<_ConnectorRow> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFF2A2A2A),
+              color: cs.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(widget.icon, color: Colors.white, size: 22),
+            child: Icon(widget.icon, color: cs.onSurface, size: 22),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -827,13 +812,12 @@ class _ConnectorRowState extends State<_ConnectorRow> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(widget.name,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: cs.onSurface,
                         fontSize: 15,
                         fontWeight: FontWeight.w500)),
                 Text(widget.description,
-                    style: const TextStyle(
-                        color: Color(0xFF888888), fontSize: 12)),
+                    style: TextStyle(color: cs.secondary, fontSize: 12)),
               ],
             ),
           ),
@@ -846,7 +830,7 @@ class _ConnectorRowState extends State<_ConnectorRow> {
               decoration: BoxDecoration(
                 color: _connected
                     ? const Color(0xFF1A3A5C)
-                    : const Color(0xFF2A2A2A),
+                    : cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -854,7 +838,7 @@ class _ConnectorRowState extends State<_ConnectorRow> {
                 style: TextStyle(
                   color: _connected
                       ? const Color(0xFF5AA0E8)
-                      : Colors.white,
+                      : cs.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
@@ -879,17 +863,18 @@ class _HelpSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text('Help & Support',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontSize: 17,
                     fontWeight: FontWeight.w600)),
           ),
@@ -905,29 +890,29 @@ class _HelpSheet extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: const Color(0xFF2A2A2A),
+                        color: cs.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child:
-                          Icon(item.$1, color: Colors.white, size: 20),
+                          Icon(item.$1, color: cs.onSurface, size: 20),
                     ),
                     const SizedBox(width: 14),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(item.$2,
-                            style: const TextStyle(
-                                color: Colors.white,
+                            style: TextStyle(
+                                color: cs.onSurface,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500)),
                         Text(item.$3,
-                            style: const TextStyle(
-                                color: Color(0xFF888888), fontSize: 12)),
+                            style: TextStyle(
+                                color: cs.secondary, fontSize: 12)),
                       ],
                     ),
                     const Spacer(),
-                    const Icon(Icons.chevron_right_rounded,
-                        color: Color(0xFF666666), size: 20),
+                    Icon(Icons.chevron_right_rounded,
+                        color: cs.secondary, size: 20),
                   ],
                 ),
               ),
@@ -945,6 +930,7 @@ class _AboutSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -966,57 +952,57 @@ class _AboutSheet extends StatelessWidget {
               style: TextStyle(color: Colors.white, fontSize: 26)),
         ),
         const SizedBox(height: 14),
-        const Text('Manus',
+        Text('Manus',
             style: TextStyle(
-                color: Colors.white,
+                color: cs.onSurface,
                 fontSize: 20,
                 fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        const Text('Version 1.6.0',
-            style: TextStyle(color: Color(0xFF888888), fontSize: 13)),
+        Text('Version 1.6.0',
+            style: TextStyle(color: cs.secondary, fontSize: 13)),
         const SizedBox(height: 24),
         Container(
             height: 0.5,
-            color: const Color(0xFF2A2A2A),
+            color: cs.outline,
             margin: const EdgeInsets.symmetric(horizontal: 20)),
         InkWell(
           onTap: () => Navigator.pop(context),
-          child: const Padding(
+          child: Padding(
             padding:
-                EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             child: Row(
               children: [
                 Icon(Icons.privacy_tip_outlined,
-                    color: Colors.white, size: 20),
-                SizedBox(width: 14),
+                    color: cs.onSurface, size: 20),
+                const SizedBox(width: 14),
                 Text('Privacy Policy',
-                    style: TextStyle(color: Colors.white, fontSize: 15)),
-                Spacer(),
+                    style: TextStyle(color: cs.onSurface, fontSize: 15)),
+                const Spacer(),
                 Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF666666), size: 20),
+                    color: cs.secondary, size: 20),
               ],
             ),
           ),
         ),
         Container(
             height: 0.5,
-            color: const Color(0xFF2A2A2A),
+            color: cs.outline,
             margin: const EdgeInsets.symmetric(horizontal: 20)),
         InkWell(
           onTap: () => Navigator.pop(context),
-          child: const Padding(
+          child: Padding(
             padding:
-                EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             child: Row(
               children: [
                 Icon(Icons.description_outlined,
-                    color: Colors.white, size: 20),
-                SizedBox(width: 14),
+                    color: cs.onSurface, size: 20),
+                const SizedBox(width: 14),
                 Text('Terms of Service',
-                    style: TextStyle(color: Colors.white, fontSize: 15)),
-                Spacer(),
+                    style: TextStyle(color: cs.onSurface, fontSize: 15)),
+                const Spacer(),
                 Icon(Icons.chevron_right_rounded,
-                    color: Color(0xFF666666), size: 20),
+                    color: cs.secondary, size: 20),
               ],
             ),
           ),
@@ -1036,6 +1022,7 @@ class _EmptySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1047,18 +1034,18 @@ class _EmptySheet extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(title,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: cs.onSurface,
                         fontSize: 17,
                         fontWeight: FontWeight.w600)),
               ),
               const SizedBox(height: 40),
-              const Icon(Icons.inbox_outlined,
-                  color: Color(0xFF444444), size: 48),
+              Icon(Icons.inbox_outlined,
+                  color: cs.secondary, size: 48),
               const SizedBox(height: 14),
               Text(message,
-                  style: const TextStyle(
-                      color: Color(0xFF666666), fontSize: 14)),
+                  style: TextStyle(
+                      color: cs.secondary, fontSize: 14)),
             ],
           ),
         ),
@@ -1075,6 +1062,7 @@ class _ComingSoonSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1086,8 +1074,8 @@ class _ComingSoonSheet extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(feature,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: cs.onSurface,
                         fontSize: 17,
                         fontWeight: FontWeight.w600)),
               ),
@@ -1096,29 +1084,184 @@ class _ComingSoonSheet extends StatelessWidget {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: const Color(0xFF2A2A2A),
+                  color: cs.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: const Icon(Icons.rocket_launch_outlined,
-                    color: Color(0xFF888888), size: 28),
+                child: Icon(Icons.rocket_launch_outlined,
+                    color: cs.secondary, size: 28),
               ),
               const SizedBox(height: 16),
-              const Text('Coming Soon',
+              Text('Coming Soon',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: cs.onSurface,
                       fontSize: 16,
                       fontWeight: FontWeight.w600)),
               const SizedBox(height: 6),
               Text('$feature is currently in development\nand will be available in a future update.',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                      color: Color(0xFF666666),
+                  style: TextStyle(
+                      color: cs.secondary,
                       fontSize: 13,
                       height: 1.5)),
             ],
           ),
         ),
       ],
+    );
+  }
+}
+
+// ── Bottom sheet: Appearance ──────────────────────────────────────────────────
+
+class _AppearanceSheet extends ConsumerWidget {
+  const _AppearanceSheet();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final cs = Theme.of(context).colorScheme;
+    final themeMode = ref.watch(themeModeProvider);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _SheetHandle(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Appearance',
+              style: TextStyle(
+                  color: cs.onSurface,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Choose how Manus looks on your device.',
+              style: TextStyle(color: cs.secondary, fontSize: 13),
+            ),
+          ),
+        ),
+        _ThemeOption(
+          label: 'System',
+          description: 'Follows your device setting',
+          icon: Icons.phone_android_rounded,
+          isSelected: themeMode == ThemeMode.system,
+          onTap: () => ref
+              .read(themeModeProvider.notifier)
+              .setThemeMode(ThemeMode.system),
+        ),
+        Container(
+            height: 0.5,
+            color: cs.outline,
+            margin: const EdgeInsets.symmetric(horizontal: 20)),
+        _ThemeOption(
+          label: 'Light',
+          description: 'Always use light appearance',
+          icon: Icons.light_mode_outlined,
+          isSelected: themeMode == ThemeMode.light,
+          onTap: () => ref
+              .read(themeModeProvider.notifier)
+              .setThemeMode(ThemeMode.light),
+        ),
+        Container(
+            height: 0.5,
+            color: cs.outline,
+            margin: const EdgeInsets.symmetric(horizontal: 20)),
+        _ThemeOption(
+          label: 'Dark',
+          description: 'Always use dark appearance',
+          icon: Icons.dark_mode_outlined,
+          isSelected: themeMode == ThemeMode.dark,
+          onTap: () => ref
+              .read(themeModeProvider.notifier)
+              .setThemeMode(ThemeMode.dark),
+        ),
+        const SizedBox(height: 28),
+      ],
+    );
+  }
+}
+
+class _ThemeOption extends StatelessWidget {
+  const _ThemeOption({
+    required this.label,
+    required this.description,
+    required this.icon,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String label;
+  final String description;
+  final IconData icon;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return InkWell(
+      onTap: onTap,
+      splashColor: cs.onSurface.withValues(alpha: 0.04),
+      child: Padding(
+        padding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? cs.surfaceContainerHighest
+                    : cs.surfaceContainerHigh,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                icon,
+                color: isSelected ? cs.onSurface : cs.secondary,
+                size: 20,
+              ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: isSelected ? cs.onSurface : cs.secondary,
+                      fontSize: 15,
+                      fontWeight: isSelected
+                          ? FontWeight.w600
+                          : FontWeight.normal,
+                    ),
+                  ),
+                  Text(
+                    description,
+                    style: TextStyle(
+                        color: cs.secondary, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+            AnimatedOpacity(
+              opacity: isSelected ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 150),
+              child: Icon(Icons.check_rounded,
+                  color: cs.onSurface, size: 20),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -1133,7 +1276,7 @@ class _SheetHandle extends StatelessWidget {
       height: 4,
       margin: const EdgeInsets.only(top: 12, bottom: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF3A3A3A),
+        color: Theme.of(context).colorScheme.outline,
         borderRadius: BorderRadius.circular(2),
       ),
     );

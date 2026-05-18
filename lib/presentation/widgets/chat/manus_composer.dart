@@ -57,7 +57,7 @@ class _ManusComposerState extends State<ManusComposer> {
     HapticService.light();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -69,7 +69,7 @@ class _ManusComposerState extends State<ManusComposer> {
     HapticService.light();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -81,7 +81,7 @@ class _ManusComposerState extends State<ManusComposer> {
     HapticService.light();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -93,7 +93,7 @@ class _ManusComposerState extends State<ManusComposer> {
     HapticService.light();
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -103,17 +103,17 @@ class _ManusComposerState extends State<ManusComposer> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 4, 12, 20),
       decoration: BoxDecoration(
-        color: const Color(0xFF1C1C1C),
+        color: cs.surfaceContainerHigh,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: const Color(0xFF2E2E2E), width: 1),
+        border: Border.all(color: cs.outline, width: 1),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Text input
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
             child: ConstrainedBox(
@@ -122,15 +122,15 @@ class _ManusComposerState extends State<ManusComposer> {
                 controller: _controller,
                 focusNode: _focusNode,
                 maxLines: null,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: cs.onSurface,
                   fontSize: 15,
                   height: 1.5,
                 ),
-                decoration: const InputDecoration(
+                decoration: InputDecoration(
                   hintText: 'Assign a task or ask anything',
                   hintStyle: TextStyle(
-                    color: Color(0xFF555555),
+                    color: cs.secondary,
                     fontSize: 15,
                   ),
                   border: InputBorder.none,
@@ -144,7 +144,6 @@ class _ManusComposerState extends State<ManusComposer> {
               ),
             ),
           ),
-          // Action bar
           Padding(
             padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
             child: Row(
@@ -189,18 +188,19 @@ class _AttachSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 16),
+        _SheetHandle(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               'Attach',
               style: TextStyle(
-                  color: Colors.white,
+                  color: cs.onSurface,
                   fontSize: 17,
                   fontWeight: FontWeight.w600),
             ),
@@ -231,30 +231,31 @@ class _ConnectorsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 4),
+        _SheetHandle(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               'Connect Tools',
               style: TextStyle(
-                  color: Colors.white,
+                  color: cs.onSurface,
                   fontSize: 17,
                   fontWeight: FontWeight.w600),
             ),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 0, 20, 16),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               'Give Manus access to your tools and services.',
-              style: TextStyle(color: Color(0xFF888888), fontSize: 13),
+              style: TextStyle(color: cs.secondary, fontSize: 13),
             ),
           ),
         ),
@@ -288,18 +289,19 @@ class _ModeSheetState extends State<_ModeSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const _SheetHandle(),
-        const Padding(
-          padding: EdgeInsets.fromLTRB(20, 4, 20, 16),
+        _SheetHandle(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text(
               'Mode',
               style: TextStyle(
-                  color: Colors.white,
+                  color: cs.onSurface,
                   fontSize: 17,
                   fontWeight: FontWeight.w600),
             ),
@@ -314,7 +316,7 @@ class _ModeSheetState extends State<_ModeSheet> {
         ),
         Container(
           height: 0.5,
-          color: const Color(0xFF2A2A2A),
+          color: cs.outline,
           margin: const EdgeInsets.symmetric(horizontal: 20),
         ),
         _ModeOption(
@@ -336,30 +338,31 @@ class _VoiceSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const _SheetHandle(),
+        _SheetHandle(),
         const SizedBox(height: 20),
         Container(
           width: 72,
           height: 72,
-          decoration: const BoxDecoration(
-            color: Color(0xFF2A2A2A),
+          decoration: BoxDecoration(
+            color: cs.surfaceContainerHighest,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.mic_rounded, color: Colors.white, size: 32),
+          child: Icon(Icons.mic_rounded, color: cs.onSurface, size: 32),
         ),
         const SizedBox(height: 16),
-        const Text(
+        Text(
           'Voice Input',
           style: TextStyle(
-              color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600),
+              color: cs.onSurface, fontSize: 18, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 8),
-        const Text(
+        Text(
           'Coming soon in a future update.',
-          style: TextStyle(color: Color(0xFF888888), fontSize: 14),
+          style: TextStyle(color: cs.secondary, fontSize: 14),
         ),
         const SizedBox(height: 32),
         Padding(
@@ -370,14 +373,14 @@ class _VoiceSheet extends StatelessWidget {
               width: double.infinity,
               height: 50,
               decoration: BoxDecoration(
-                color: const Color(0xFF2A2A2A),
+                color: cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(14),
               ),
               alignment: Alignment.center,
-              child: const Text(
+              child: Text(
                 'Dismiss',
                 style: TextStyle(
-                    color: Colors.white,
+                    color: cs.onSurface,
                     fontSize: 15,
                     fontWeight: FontWeight.w500),
               ),
@@ -393,8 +396,6 @@ class _VoiceSheet extends StatelessWidget {
 // ── Shared sheet components ───────────────────────────────────────────────────
 
 class _SheetHandle extends StatelessWidget {
-  const _SheetHandle();
-
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -402,7 +403,7 @@ class _SheetHandle extends StatelessWidget {
       height: 4,
       margin: const EdgeInsets.only(top: 12, bottom: 8),
       decoration: BoxDecoration(
-        color: const Color(0xFF3A3A3A),
+        color: Theme.of(context).colorScheme.outline,
         borderRadius: BorderRadius.circular(2),
       ),
     );
@@ -423,9 +424,10 @@ class _SheetTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
-      splashColor: Colors.white.withValues(alpha: 0.05),
+      splashColor: cs.onSurface.withValues(alpha: 0.05),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         child: Row(
@@ -434,24 +436,24 @@ class _SheetTile extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFF2A2A2A),
+                color: cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: Colors.white, size: 22),
+              child: Icon(icon, color: cs.onSurface, size: 22),
             ),
             const SizedBox(width: 14),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: cs.onSurface,
                         fontSize: 15,
                         fontWeight: FontWeight.w500)),
                 const SizedBox(height: 2),
                 Text(subtitle,
-                    style: const TextStyle(
-                        color: Color(0xFF888888), fontSize: 12)),
+                    style: TextStyle(
+                        color: cs.secondary, fontSize: 12)),
               ],
             ),
           ],
@@ -480,6 +482,7 @@ class _ConnectorTileState extends State<_ConnectorTile> {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       child: Row(
@@ -488,10 +491,10 @@ class _ConnectorTileState extends State<_ConnectorTile> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFF2A2A2A),
+              color: cs.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(widget.icon, color: Colors.white, size: 22),
+            child: Icon(widget.icon, color: cs.onSurface, size: 22),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -499,13 +502,12 @@ class _ConnectorTileState extends State<_ConnectorTile> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(widget.name,
-                    style: const TextStyle(
-                        color: Colors.white,
+                    style: TextStyle(
+                        color: cs.onSurface,
                         fontSize: 15,
                         fontWeight: FontWeight.w500)),
                 Text(widget.description,
-                    style: const TextStyle(
-                        color: Color(0xFF888888), fontSize: 12)),
+                    style: TextStyle(color: cs.secondary, fontSize: 12)),
               ],
             ),
           ),
@@ -518,7 +520,7 @@ class _ConnectorTileState extends State<_ConnectorTile> {
               decoration: BoxDecoration(
                 color: _connected
                     ? const Color(0xFF1A3A5C)
-                    : const Color(0xFF2A2A2A),
+                    : cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -526,7 +528,7 @@ class _ConnectorTileState extends State<_ConnectorTile> {
                 style: TextStyle(
                   color: _connected
                       ? const Color(0xFF5AA0E8)
-                      : Colors.white,
+                      : cs.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
@@ -557,9 +559,10 @@ class _ModeOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return InkWell(
       onTap: onTap,
-      splashColor: Colors.white.withValues(alpha: 0.05),
+      splashColor: cs.onSurface.withValues(alpha: 0.05),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         child: Row(
@@ -568,10 +571,10 @@ class _ModeOption extends StatelessWidget {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFF2A2A2A),
+                color: cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(icon, color: Colors.white, size: 22),
+              child: Icon(icon, color: cs.onSurface, size: 22),
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -581,8 +584,8 @@ class _ModeOption extends StatelessWidget {
                   Row(
                     children: [
                       Text(title,
-                          style: const TextStyle(
-                              color: Colors.white,
+                          style: TextStyle(
+                              color: cs.onSurface,
                               fontSize: 15,
                               fontWeight: FontWeight.w600)),
                       if (isPro) ...[
@@ -605,13 +608,13 @@ class _ModeOption extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(description,
-                      style: const TextStyle(
-                          color: Color(0xFF888888), fontSize: 13)),
+                      style: TextStyle(
+                          color: cs.secondary, fontSize: 13)),
                 ],
               ),
             ),
             if (isSelected)
-              const Icon(Icons.check_rounded, color: Colors.white, size: 20),
+              Icon(Icons.check_rounded, color: cs.onSurface, size: 20),
           ],
         ),
       ),
@@ -633,7 +636,7 @@ class _ActionBtn extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: Icon(icon, color: const Color(0xFF888888), size: 22),
+        child: Icon(icon, color: Theme.of(context).colorScheme.secondary, size: 22),
       ),
     );
   }
@@ -654,6 +657,7 @@ class _SendButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     final active = hasText || isStreaming;
 
     return GestureDetector(
@@ -664,7 +668,7 @@ class _SendButton extends StatelessWidget {
         width: 36,
         height: 36,
         decoration: BoxDecoration(
-          color: active ? Colors.white : const Color(0xFF2E2E2E),
+          color: active ? cs.onSurface : cs.surfaceContainerHighest,
           shape: BoxShape.circle,
         ),
         child: AnimatedSwitcher(
@@ -673,11 +677,11 @@ class _SendButton extends StatelessWidget {
               ? Icon(Icons.stop_rounded,
                   key: const ValueKey('stop'),
                   size: 18,
-                  color: active ? Colors.black : const Color(0xFF555555))
+                  color: active ? cs.surface : cs.secondary)
               : Icon(Icons.arrow_upward_rounded,
                   key: const ValueKey('send'),
                   size: 18,
-                  color: active ? Colors.black : const Color(0xFF555555)),
+                  color: active ? cs.surface : cs.secondary),
         ),
       ),
     );

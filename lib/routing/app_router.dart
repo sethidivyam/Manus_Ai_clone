@@ -3,9 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../presentation/providers/settings_provider.dart';
+import '../presentation/screens/auth/api_key_screen.dart';
 import '../presentation/screens/auth/welcome_screen.dart';
 import '../presentation/screens/home/home_screen.dart';
 import '../presentation/screens/home/chat_screen.dart';
+import '../presentation/screens/more/account_screen.dart';
 import '../presentation/screens/more/more_screen.dart';
 import '../presentation/screens/splash/splash_screen.dart';
 import '../presentation/screens/upgrade/upgrade_screen.dart';
@@ -66,6 +68,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => CustomTransitionPage(
               child: const UpgradeScreen(),
               transitionsBuilder: _slideUpTransition,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.apikeyPath,
+            name: AppRoutes.apikeyName,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              child: const ApiKeyScreen(),
+              transitionsBuilder: _slideUpTransition,
+            ),
+          ),
+          GoRoute(
+            path: AppRoutes.accountPath,
+            name: AppRoutes.accountName,
+            pageBuilder: (context, state) => CustomTransitionPage(
+              child: const AccountScreen(),
+              transitionsBuilder: _sharedAxisTransition,
             ),
           ),
         ],

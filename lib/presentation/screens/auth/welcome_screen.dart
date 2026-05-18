@@ -13,13 +13,20 @@ class WelcomeScreen extends ConsumerWidget {
 
   Future<void> _login(BuildContext context, WidgetRef ref) async {
     await ref.read(onboardingProvider.notifier).complete();
-    if (context.mounted) context.goNamed(AppRoutes.homeName);
+    if (!context.mounted) return;
+    final apiKey = ref.read(apiKeyProvider);
+    final hasKey = apiKey != null && apiKey.isNotEmpty;
+    if (hasKey) {
+      context.goNamed(AppRoutes.homeName);
+    } else {
+      context.goNamed(AppRoutes.apikeyName);
+    }
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0D0D),
+      backgroundColor: const Color(0xFF0D0D0D), // intentionally always dark (brand screen)
       body: Stack(
         children: [
           const _DotBackground(),

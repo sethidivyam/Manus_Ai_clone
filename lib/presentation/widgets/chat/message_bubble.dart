@@ -17,12 +17,14 @@ class MessageBubble extends StatefulWidget {
     required this.isLatest,
     this.onRegenerate,
     this.onEdit,
+    this.onRetry,
   });
 
   final MessageModel message;
   final bool isLatest;
   final VoidCallback? onRegenerate;
   final void Function(String newContent)? onEdit;
+  final VoidCallback? onRetry;
 
   @override
   State<MessageBubble> createState() => _MessageBubbleState();
@@ -104,7 +106,10 @@ class _MessageBubbleState extends State<MessageBubble> {
     }
 
     if (widget.message.hasError) {
-      return _ErrorBubble(message: widget.message.errorMessage ?? 'Error');
+      return _ErrorBubble(
+        message: widget.message.errorMessage ?? 'Error',
+        onRetry: widget.onRetry,
+      );
     }
 
     return ConstrainedBox(
@@ -415,8 +420,9 @@ class _ActionChip extends StatelessWidget {
 // ── Error bubble ──────────────────────────────────────────────────────────────
 
 class _ErrorBubble extends StatelessWidget {
-  const _ErrorBubble({required this.message});
+  const _ErrorBubble({required this.message, this.onRetry});
   final String message;
+  final VoidCallback? onRetry;
 
   @override
   Widget build(BuildContext context) {
@@ -442,6 +448,28 @@ class _ErrorBubble extends StatelessWidget {
                   ?.copyWith(color: context.colorScheme.error),
             ),
           ),
+          if (onRetry != null) ...[
+            const SizedBox(width: 10),
+            GestureDetector(
+              onTap: onRetry,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(
+                  color: context.colorScheme.error.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  'Retry',
+                  style: TextStyle(
+                    color: context.colorScheme.error,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ],
       ),
     );

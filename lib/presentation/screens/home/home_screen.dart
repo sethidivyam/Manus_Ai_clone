@@ -64,7 +64,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final filtered = _filtered(conversations);
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0D0D0D),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,14 +100,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       query: _searchQuery,
                       onTap: _openChat,
                     )
-                  : _ConversationList(
-                      conversations: conversations,
-                      filter: filter,
-                      onTap: _openChat,
-                      onNewAgent: _newChat,
-                      onDelete: (id) => ref
-                          .read(conversationListProvider.notifier)
-                          .deleteConversation(id),
+                  : RefreshIndicator(
+                      onRefresh: () async =>
+                          ref.read(conversationListProvider.notifier).refresh(),
+                      color: Theme.of(context).colorScheme.onSurface,
+                      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                      strokeWidth: 1.5,
+                      child: _ConversationList(
+                        conversations: conversations,
+                        filter: filter,
+                        onTap: _openChat,
+                        onNewAgent: _newChat,
+                        onDelete: (id) => ref
+                            .read(conversationListProvider.notifier)
+                            .deleteConversation(id),
+                      ),
                     ),
             ),
           ],
@@ -145,7 +152,7 @@ class _TopBar extends StatelessWidget {
                 style: GoogleFonts.playfairDisplay(
                   fontSize: 26,
                   fontWeight: FontWeight.w600,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.onSurface,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -194,26 +201,26 @@ class _SearchBarState extends State<_SearchBar> {
             child: Container(
               height: 44,
               decoration: BoxDecoration(
-                color: const Color(0xFF1C1C1C),
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFF3A3A3A)),
+                border: Border.all(color: Theme.of(context).colorScheme.outline),
               ),
               child: Row(
                 children: [
                   const SizedBox(width: 12),
-                  const Icon(Icons.search_rounded,
-                      color: Color(0xFF888888), size: 20),
+                  Icon(Icons.search_rounded,
+                      color: Theme.of(context).colorScheme.secondary, size: 20),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextField(
                       controller: widget.controller,
                       autofocus: true,
                       onChanged: widget.onChanged,
-                      style: const TextStyle(
-                          color: Colors.white, fontSize: 15),
-                      decoration: const InputDecoration(
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface, fontSize: 15),
+                      decoration: InputDecoration(
                         hintText: 'Search conversations…',
-                        hintStyle: TextStyle(color: Color(0xFF555555)),
+                        hintStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
                         border: InputBorder.none,
                         isDense: true,
                         contentPadding:
@@ -227,10 +234,10 @@ class _SearchBarState extends State<_SearchBar> {
                         widget.controller.clear();
                         widget.onChanged('');
                       },
-                      child: const Padding(
-                        padding: EdgeInsets.all(10),
+                      child: Padding(
+                        padding: const EdgeInsets.all(10),
                         child: Icon(Icons.close_rounded,
-                            color: Color(0xFF888888), size: 16),
+                            color: Theme.of(context).colorScheme.secondary, size: 16),
                       ),
                     ),
                 ],
@@ -269,10 +276,10 @@ class _SearchResults extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (query.trim().isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
           'Type to search conversations',
-          style: TextStyle(color: Color(0xFF555555), fontSize: 14),
+          style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontSize: 14),
         ),
       );
     }
@@ -281,13 +288,13 @@ class _SearchResults extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.search_off_rounded,
-                color: Color(0xFF444444), size: 40),
+            Icon(Icons.search_off_rounded,
+                color: Theme.of(context).colorScheme.secondary, size: 40),
             const SizedBox(height: 12),
             Text(
               'No results for "$query"',
-              style: const TextStyle(
-                  color: Color(0xFF888888), fontSize: 14),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary, fontSize: 14),
             ),
           ],
         ),
@@ -340,15 +347,16 @@ class _FilterTabs extends StatelessWidget {
                   horizontal: isSel ? 14 : 8, vertical: 7),
               decoration: BoxDecoration(
                 color: isSel
-                    ? const Color(0xFF2A2A2A)
+                    ? Theme.of(context).colorScheme.surfaceContainerHighest
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
                 tab.$1,
                 style: TextStyle(
-                  color:
-                      isSel ? Colors.white : const Color(0xFF888888),
+                  color: isSel
+                      ? Theme.of(context).colorScheme.onSurface
+                      : Theme.of(context).colorScheme.secondary,
                   fontSize: 14,
                   fontWeight:
                       isSel ? FontWeight.w600 : FontWeight.w400,
@@ -376,7 +384,7 @@ class _IconBtn extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: Icon(icon, color: Colors.white, size: 24),
+        child: Icon(icon, color: Theme.of(context).colorScheme.onSurface, size: 24),
       ),
     );
   }
@@ -425,7 +433,7 @@ class _ConversationList extends StatelessWidget {
         if (filter == _ConvoFilter.all && conversations.isNotEmpty) ...[
           Container(
             height: 0.5,
-            color: const Color(0xFF2A2A2A),
+            color: Theme.of(context).colorScheme.outline,
             margin: const EdgeInsets.symmetric(vertical: 4),
           ),
           ...conversations.asMap().entries.map((e) {
@@ -473,17 +481,17 @@ class _EmptyFilterState extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: const Color(0xFF444444), size: 40),
+          Icon(icon, color: Theme.of(context).colorScheme.secondary, size: 40),
           const SizedBox(height: 14),
           Text(title,
-              style: const TextStyle(
-                  color: Color(0xFF888888),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary,
                   fontSize: 15,
                   fontWeight: FontWeight.w500)),
           const SizedBox(height: 6),
           Text(subtitle,
-              style: const TextStyle(
-                  color: Color(0xFF555555), fontSize: 13),
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.secondary, fontSize: 13),
               textAlign: TextAlign.center),
         ],
       ),
@@ -508,26 +516,26 @@ class _AgentItem extends StatelessWidget {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: const Color(0xFF1E1E1E),
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
                 borderRadius: BorderRadius.circular(14),
               ),
-              child: const Icon(Icons.smart_toy_outlined,
-                  color: Colors.white, size: 26),
+              child: Icon(Icons.smart_toy_outlined,
+                  color: Theme.of(context).colorScheme.onSurface, size: 26),
             ),
             const SizedBox(width: 14),
-            const Expanded(
+            Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('Agent',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 15,
                           fontWeight: FontWeight.w600)),
-                  SizedBox(height: 3),
+                  const SizedBox(height: 3),
                   Text('Claim your personalized agent',
                       style: TextStyle(
-                          color: Color(0xFF888888), fontSize: 13)),
+                          color: Theme.of(context).colorScheme.secondary, fontSize: 13)),
                 ],
               ),
             ),
@@ -574,12 +582,12 @@ class _ConversationTile extends ConsumerWidget {
               Container(
                 width: 52,
                 height: 52,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF1E1E1E),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHigh,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.chat_bubble_outline_rounded,
-                    color: Colors.white, size: 22),
+                child: Icon(Icons.chat_bubble_outline_rounded,
+                    color: Theme.of(context).colorScheme.onSurface, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -590,8 +598,8 @@ class _ConversationTile extends ConsumerWidget {
                       conversation.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: Colors.white,
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontSize: 15,
                           fontWeight: FontWeight.w600),
                     ),
@@ -600,8 +608,8 @@ class _ConversationTile extends ConsumerWidget {
                       conversation.preview,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          color: Color(0xFF888888), fontSize: 13),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary, fontSize: 13),
                     ),
                   ],
                 ),
@@ -609,8 +617,8 @@ class _ConversationTile extends ConsumerWidget {
               const SizedBox(width: 10),
               Text(
                 conversation.updatedAt.chatTimestamp,
-                style: const TextStyle(
-                    color: Color(0xFF666666), fontSize: 12),
+                style: TextStyle(
+                    color: Theme.of(context).colorScheme.secondary, fontSize: 12),
               ),
             ],
           ),
@@ -622,7 +630,7 @@ class _ConversationTile extends ConsumerWidget {
   void _showContextMenu(BuildContext context, WidgetRef ref) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -645,29 +653,29 @@ class _ConversationTile extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        backgroundColor: const Color(0xFF1C1C1C),
+        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
         shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16)),
-        title: const Text('Rename',
-            style: TextStyle(color: Colors.white, fontSize: 17)),
+        title: Text('Rename',
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 17)),
         content: TextField(
           controller: ctrl,
           autofocus: true,
-          style: const TextStyle(color: Colors.white),
-          decoration: const InputDecoration(
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+          decoration: InputDecoration(
             hintText: 'Conversation name',
-            hintStyle: TextStyle(color: Color(0xFF666666)),
+            hintStyle: TextStyle(color: Theme.of(context).colorScheme.secondary),
             enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF3A3A3A))),
-            focusedBorder: UnderlineInputBorder(
+                borderSide: BorderSide(color: Theme.of(context).colorScheme.outline)),
+            focusedBorder: const UnderlineInputBorder(
                 borderSide: BorderSide(color: Color(0xFF4A9EFF))),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel',
-                style: TextStyle(color: Color(0xFF888888))),
+            child: Text('Cancel',
+                style: TextStyle(color: Theme.of(context).colorScheme.secondary)),
           ),
           TextButton(
             onPressed: () {
@@ -708,7 +716,7 @@ class _ConversationContextMenu extends StatelessWidget {
           height: 4,
           margin: const EdgeInsets.only(top: 12, bottom: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFF3A3A3A),
+            color: Theme.of(context).colorScheme.outline,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -718,8 +726,8 @@ class _ConversationContextMenu extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               title,
-              style: const TextStyle(
-                  color: Colors.white,
+              style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 15,
                   fontWeight: FontWeight.w600),
               maxLines: 1,
@@ -733,7 +741,7 @@ class _ConversationContextMenu extends StatelessWidget {
             onTap: onRename),
         Container(
             height: 0.5,
-            color: const Color(0xFF2A2A2A),
+            color: Theme.of(context).colorScheme.outline,
             margin: const EdgeInsets.symmetric(horizontal: 20)),
         _ContextOption(
             icon: Icons.push_pin_outlined,
@@ -741,7 +749,7 @@ class _ConversationContextMenu extends StatelessWidget {
             onTap: () => Navigator.pop(context)),
         Container(
             height: 0.5,
-            color: const Color(0xFF2A2A2A),
+            color: Theme.of(context).colorScheme.outline,
             margin: const EdgeInsets.symmetric(horizontal: 20)),
         _ContextOption(
             icon: Icons.archive_outlined,
@@ -749,7 +757,7 @@ class _ConversationContextMenu extends StatelessWidget {
             onTap: () => Navigator.pop(context)),
         Container(
             height: 0.5,
-            color: const Color(0xFF2A2A2A),
+            color: Theme.of(context).colorScheme.outline,
             margin: const EdgeInsets.symmetric(horizontal: 20)),
         _ContextOption(
             icon: Icons.delete_outline_rounded,
@@ -776,7 +784,7 @@ class _ContextOption extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = color ?? Colors.white;
+    final c = color ?? Theme.of(context).colorScheme.onSurface;
     return InkWell(
       onTap: onTap,
       splashColor: c.withValues(alpha: 0.05),
@@ -809,10 +817,10 @@ class _NewChatFab extends StatelessWidget {
         width: 56,
         height: 56,
         margin: const EdgeInsets.only(bottom: 6, right: 2),
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.onSurface,
           shape: BoxShape.circle,
-          boxShadow: [
+          boxShadow: const [
             BoxShadow(
               color: Color(0x50000000),
               blurRadius: 14,
@@ -820,8 +828,8 @@ class _NewChatFab extends StatelessWidget {
             ),
           ],
         ),
-        child: const Icon(Icons.add_comment_outlined,
-            color: Colors.black, size: 22),
+        child: Icon(Icons.add_comment_outlined,
+            color: Theme.of(context).colorScheme.surface, size: 22),
       ),
 
 

@@ -116,7 +116,7 @@ class _ManusChatScreenState extends ConsumerState<ManusChatScreen> {
     });
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0C0C0C),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -186,9 +186,9 @@ class _JumpToLatestPill extends StatelessWidget {
         padding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: const Color(0xFF2A2A2A),
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: const Color(0xFF3A3A3A)),
+          border: Border.all(color: Theme.of(context).colorScheme.outline),
           boxShadow: const [
             BoxShadow(
               color: Color(0x50000000),
@@ -234,10 +234,10 @@ class _ChatAppBar extends ConsumerWidget {
         children: [
           GestureDetector(
             onTap: () => context.pop(),
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
               child: Icon(Icons.arrow_back_ios_rounded,
-                  color: Colors.white, size: 18),
+                  color: Theme.of(context).colorScheme.onSurface, size: 18),
             ),
           ),
           const SizedBox(width: 2),
@@ -251,16 +251,16 @@ class _ChatAppBar extends ConsumerWidget {
                     child: Text(
                       model.label,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                   const SizedBox(width: 3),
-                  const Icon(Icons.keyboard_arrow_down_rounded,
-                      color: Colors.white, size: 20),
+                  Icon(Icons.keyboard_arrow_down_rounded,
+                      color: Theme.of(context).colorScheme.onSurface, size: 20),
                 ],
               ),
             ),
@@ -271,19 +271,19 @@ class _ChatAppBar extends ConsumerWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
-                border: Border.all(color: const Color(0xFF3A3A3A)),
+                border: Border.all(color: Theme.of(context).colorScheme.outline),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text('✦',
-                      style: TextStyle(color: Colors.white, fontSize: 12)),
-                  SizedBox(width: 4),
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 12)),
+                  const SizedBox(width: 4),
                   Text(
                     '300',
                     style: TextStyle(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.onSurface,
                         fontSize: 13,
                         fontWeight: FontWeight.w500),
                   ),
@@ -294,10 +294,10 @@ class _ChatAppBar extends ConsumerWidget {
           const SizedBox(width: 10),
           GestureDetector(
             onTap: () => context.pushNamed(AppRoutes.upgradeName),
-            child: const Text(
+            child: Text(
               'Upgrade',
               style: TextStyle(
-                color: Color(0xFF4A9EFF),
+                color: Theme.of(context).colorScheme.primary,
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
               ),
@@ -313,7 +313,7 @@ class _ChatAppBar extends ConsumerWidget {
       BuildContext context, WidgetRef ref, _ManusModel current) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181818),
+      backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -346,7 +346,7 @@ class _ModelPickerSheet extends StatelessWidget {
           height: 4,
           margin: const EdgeInsets.only(top: 12, bottom: 8),
           decoration: BoxDecoration(
-            color: const Color(0xFF3A3A3A),
+            color: Theme.of(context).colorScheme.outline,
             borderRadius: BorderRadius.circular(2),
           ),
         ),
@@ -357,7 +357,7 @@ class _ModelPickerSheet extends StatelessWidget {
               if (model != _ManusModel.values.first)
                 Container(
                     height: 0.5,
-                    color: const Color(0xFF2A2A2A),
+                    color: Theme.of(context).colorScheme.outline,
                     margin:
                         const EdgeInsets.symmetric(horizontal: 20)),
               InkWell(
@@ -377,8 +377,8 @@ class _ModelPickerSheet extends StatelessWidget {
                               children: [
                                 Text(
                                   model.label,
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.onSurface,
                                     fontSize: 15,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -408,8 +408,8 @@ class _ModelPickerSheet extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               model.description,
-                              style: const TextStyle(
-                                  color: Color(0xFF888888),
+                              style: TextStyle(
+                                  color: Theme.of(context).colorScheme.secondary,
                                   fontSize: 13),
                             ),
                           ],
@@ -509,6 +509,9 @@ class _MessageList extends ConsumerWidget {
           onEdit: message.role == MessageRole.user && !isStreaming
               ? (newContent) =>
                   notifier.editMessage(message.id, newContent)
+              : null,
+          onRetry: isLatest && message.hasError && !isStreaming
+              ? notifier.regenerate
               : null,
         );
       },
@@ -630,9 +633,9 @@ class _SuggestionCard extends StatelessWidget {
         margin: const EdgeInsets.only(right: 10),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: const Color(0xFF1C1C1C),
+          color: Theme.of(context).colorScheme.surfaceContainerHigh,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFF2A2A2A)),
+          border: Border.all(color: Theme.of(context).colorScheme.outline),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -641,11 +644,11 @@ class _SuggestionCard extends StatelessWidget {
               width: 38,
               height: 38,
               decoration: BoxDecoration(
-                color: const Color(0xFF2A2A2A),
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(9),
               ),
               child:
-                  Icon(suggestion.icon, color: Colors.white, size: 19),
+                  Icon(suggestion.icon, color: Theme.of(context).colorScheme.onSurface, size: 19),
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -654,8 +657,8 @@ class _SuggestionCard extends StatelessWidget {
                 children: [
                   Text(
                     suggestion.title,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       height: 1.3,
@@ -665,8 +668,8 @@ class _SuggestionCard extends StatelessWidget {
                   const SizedBox(height: 3),
                   Text(
                     suggestion.description,
-                    style: const TextStyle(
-                      color: Color(0xFF888888),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.secondary,
                       fontSize: 11,
                       height: 1.4,
                     ),
