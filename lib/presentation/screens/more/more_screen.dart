@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../routing/routes.dart';
+import '../../../theme/theme_extensions.dart';
 import '../../providers/theme_provider.dart';
 
 class MoreScreen extends ConsumerWidget {
@@ -215,8 +216,12 @@ class MoreScreen extends ConsumerWidget {
     showModalBottomSheet(
       context: context,
       backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.8,
       ),
       builder: (_) => _ConnectorsSheet(),
     );
@@ -739,37 +744,39 @@ class _ConnectorsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _SheetHandle(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text('Connectors',
-                style: TextStyle(
-                    color: cs.onSurface,
-                    fontSize: 17,
-                    fontWeight: FontWeight.w600)),
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _SheetHandle(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Connectors',
+                  style: TextStyle(
+                      color: cs.onSurface,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w600)),
+            ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-                'Connect Manus to your tools and services.',
-                style: TextStyle(color: cs.secondary, fontSize: 13)),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                  'Connect Manus to your tools and services.',
+                  style: TextStyle(color: cs.secondary, fontSize: 13)),
+            ),
           ),
-        ),
-        ..._connectors.map((c) => _ConnectorRow(
-              icon: c.$1,
-              name: c.$2,
-              description: c.$3,
-            )),
-        const SizedBox(height: 20),
-      ],
+          ..._connectors.map((c) => _ConnectorRow(
+                icon: c.$1,
+                name: c.$2,
+                description: c.$3,
+              )),
+          const SizedBox(height: 20),
+        ],
+      ),
     );
   }
 }
@@ -829,7 +836,7 @@ class _ConnectorRowState extends State<_ConnectorRow> {
                   const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
               decoration: BoxDecoration(
                 color: _connected
-                    ? const Color(0xFF1A3A5C)
+                    ? Theme.of(context).extension<ChatThemeExtension>()!.accentColor.withValues(alpha: 0.15)
                     : cs.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8),
               ),
@@ -837,7 +844,7 @@ class _ConnectorRowState extends State<_ConnectorRow> {
                 _connected ? 'Connected' : 'Connect',
                 style: TextStyle(
                   color: _connected
-                      ? const Color(0xFF5AA0E8)
+                      ? Theme.of(context).extension<ChatThemeExtension>()!.accentColor
                       : cs.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,

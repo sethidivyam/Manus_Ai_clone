@@ -71,8 +71,12 @@ class _ManusComposerState extends State<ManusComposer> {
     showModalBottomSheet(
       context: context,
       backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.8,
       ),
       builder: (_) => const _ConnectorsSheet(),
     );
@@ -233,40 +237,42 @@ class _ConnectorsSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _SheetHandle(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Connect Tools',
-              style: TextStyle(
-                  color: cs.onSurface,
-                  fontSize: 17,
-                  fontWeight: FontWeight.w600),
+    return SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _SheetHandle(),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Connect Tools',
+                style: TextStyle(
+                    color: cs.onSurface,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600),
+              ),
             ),
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Give Manus access to your tools and services.',
-              style: TextStyle(color: cs.secondary, fontSize: 13),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Give Manus access to your tools and services.',
+                style: TextStyle(color: cs.secondary, fontSize: 13),
+              ),
             ),
           ),
-        ),
-        ..._connectors.map((c) => _ConnectorTile(
-              icon: c.$1,
-              name: c.$2,
-              description: c.$3,
-            )),
-        const SizedBox(height: 20),
-      ],
+          ..._connectors.map((c) => _ConnectorTile(
+                icon: c.$1,
+                name: c.$2,
+                description: c.$3,
+              )),
+          const SizedBox(height: 20),
+        ],
+      ),
     );
   }
 }
