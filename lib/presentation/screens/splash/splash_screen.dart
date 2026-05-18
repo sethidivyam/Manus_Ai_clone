@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../routing/routes.dart';
+import '../../providers/settings_provider.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key, required this.isLoggedIn});
   final bool isLoggedIn;
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
@@ -23,7 +25,13 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(milliseconds: 1600));
     if (!mounted) return;
     if (widget.isLoggedIn) {
-      context.goNamed(AppRoutes.homeName);
+      final apiKey = ref.read(apiKeyProvider);
+      final hasKey = apiKey != null && apiKey.isNotEmpty;
+      if (hasKey) {
+        context.goNamed(AppRoutes.homeName);
+      } else {
+        context.goNamed(AppRoutes.apikeyName);
+      }
     } else {
       context.goNamed(AppRoutes.welcomeName);
     }
